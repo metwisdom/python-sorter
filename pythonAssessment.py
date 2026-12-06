@@ -25,11 +25,11 @@ def calculate_average_word_length(text: str) -> float:
 
 
 def count_paragraphs(text: str) -> int:
-    return sum(bool(block.strip()) for block in re.split(r"\n\s*\n", text.strip()))
+    return sum(bool(block.strip()) for block in re.split(r"\n\s*\n", text.strip())) or 1
 
 
 def count_sentences(text: str) -> int:
-    return sum(bool(sentence.strip()) for sentence in re.split(r"[.!?]+", text.strip()))
+    return sum(bool(sentence.strip()) for sentence in re.split(r"[.!?]+", text.strip())) or 1
 
 
 def get_multiline_input() -> str:
