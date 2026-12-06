@@ -12,13 +12,7 @@ def count_specific_word(text: str, target_word: str) -> int:
         print(f"Count of '{target_word}': 0")
         return 0
 
-    clean_target = re.sub(r"[^a-zA-Z0-9]", "", target_word).lower()
-    if not clean_target:
-        print(f"Count of '{target_word}': 0")
-        return 0
-
-    words = _extract_words(text)
-    word_count = words.count(clean_target)
+    word_count = text.lower().count(target_word.lower())
 
     print(f"Count of '{target_word}': {word_count}")
     return word_count
@@ -49,7 +43,9 @@ def calculate_average_word_length(text: str) -> float:
         print("Average word length: 0")
         return 0.0
 
-    total_characters = sum(len(word) for word in words)
+    total_characters = 0
+    for word in words:
+        total_characters += len(word)
     average_length = total_characters / len(words)
 
     print(f"Average word length: {average_length:.2f}")
