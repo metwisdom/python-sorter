@@ -8,7 +8,7 @@ def _extract_words(text: str) -> list[str]:
 
 
 def count_specific_word(text: str, target_word: str) -> int:
-    return text.lower().count(target_word.lower()) if target_word else 0
+    return text.lower().count(target_word.lower()) if target_word.strip() else 0
 
 
 def identify_most_common_word(text: str) -> Optional[str]:
