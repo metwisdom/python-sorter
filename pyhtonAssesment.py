@@ -8,77 +8,31 @@ def _extract_words(text: str) -> list[str]:
 
 
 def count_specific_word(text: str, target_word: str) -> int:
-    if not text or not target_word:
-        print(f"Count of '{target_word}': 0")
-        return 0
-
-    word_count = text.lower().count(target_word.lower())
-
-    print(f"Count of '{target_word}': {word_count}")
-    return word_count
+    return text.lower().count(target_word.lower()) if target_word else 0
 
 
 def identify_most_common_word(text: str) -> Optional[str]:
-    if not text or not text.strip():
-        print("Most common word: None")
-        return None
-
     words = _extract_words(text)
-    if not words:
-        print("Most common word: None")
-        return None
-
-    most_common_word = Counter(words).most_common(1)[0][0]
-    print(f"Most common word: '{most_common_word}'")
-    return most_common_word
+    return Counter(words).most_common(1)[0][0] if words else None
 
 
 def calculate_average_word_length(text: str) -> float:
-    if not text or not text.strip():
-        print("Average word length: 0")
-        return 0.0
-
     words = _extract_words(text)
-    if not words:
-        print("Average word length: 0")
-        return 0.0
-
-    total_characters = 0
+    total = 0
     for word in words:
-        total_characters += len(word)
-    average_length = total_characters / len(words)
-
-    print(f"Average word length: {average_length:.2f}")
-    return average_length
+        total += len(word)
+    return total / len(words) if words else 0.0
 
 
 def count_paragraphs(text: str) -> int:
-    if not text or not text.strip():
-        print("Paragraph count: 0")
-        return 0
-
-    paragraphs = [block for block in re.split(r"\n\s*\n", text.strip()) if block.strip()]
-    paragraph_count = len(paragraphs)
-
-    print(f"Paragraph count: {paragraph_count}")
-    return paragraph_count
+    return sum(bool(block.strip()) for block in re.split(r"\n\s*\n", text.strip()))
 
 
 def count_sentences(text: str) -> int:
-    if not text or not text.strip():
-        print("Sentence count: 0")
-        return 0
-
-    sentences = [segment for segment in re.split(r"[.!?]+", text.strip()) if segment.strip()]
-    sentence_count = len(sentences)
-
-    print(f"Sentence count: {sentence_count}")
-    return sentence_count
+    return sum(bool(sentence.strip()) for sentence in re.split(r"[.!?]+", text.strip()))
 
 
 def get_multiline_input() -> str:
-    print("\nEnter or paste your text below.")
-    print("Type 'END' on a new line and press Enter when finished:\n")
     lines = []
     while True:
         line = input()
@@ -89,52 +43,28 @@ def get_multiline_input() -> str:
 
 
 def main() -> None:
-    print("=" * 50)
-    print("           TEXT ANALYSIS TOOL")
-    print("=" * 50)
-
     sample_text = get_multiline_input()
-
+    actions = {
+        "2": identify_most_common_word,
+        "3": calculate_average_word_length,
+        "4": count_paragraphs,
+        "5": count_sentences,
+    }
     while True:
-        print("\nChoose an analysis option:")
-        print("1. Count occurrences of a specific word")
-        print("2. Identify the most common word")
-        print("3. Calculate average word length")
-        print("4. Count number of paragraphs")
-        print("5. Count number of sentences")
-        print("6. Run full text analysis report")
-        print("7. Enter new text")
-        print("8. Exit")
-
-        choice = input("\nEnter your choice (1-8): ").strip()
-        print("-" * 50)
-
+        choice = input("Choose 1-8: ").strip()
         if choice == "1":
-            search_word = input("Enter the word to search for: ").strip()
-            count_specific_word(sample_text, search_word)
-        elif choice == "2":
-            identify_most_common_word(sample_text)
-        elif choice == "3":
-            calculate_average_word_length(sample_text)
-        elif choice == "4":
-            count_paragraphs(sample_text)
-        elif choice == "5":
-            count_sentences(sample_text)
+            print(count_specific_word(sample_text, input("Search word: ").strip()))
         elif choice == "6":
-            search_word = input("Enter a specific word to count in the report: ").strip()
-            print("\n--- Full Analysis Results ---")
-            count_specific_word(sample_text, search_word)
-            identify_most_common_word(sample_text)
-            calculate_average_word_length(sample_text)
-            count_paragraphs(sample_text)
-            count_sentences(sample_text)
+            word = input("Search word: ").strip()
+            print(count_specific_word(sample_text, word), *(action(sample_text) for action in actions.values()), sep="\n")
         elif choice == "7":
             sample_text = get_multiline_input()
         elif choice == "8":
-            print("Exiting Text Analysis Tool. Goodbye!")
             break
+        elif choice in actions:
+            print(actions[choice](sample_text))
         else:
-            print("Invalid selection. Please enter a number between 1 and 8.")
+            print("Invalid choice")
 
 
 if __name__ == "__main__":
